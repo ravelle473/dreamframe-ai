@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b14"><meta name="description" content="DREAMFRAME AI creative production studio">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>DREAMFRAME AI — Creative Studio</title></head>
+<body>
+<div class="layout">
+<aside class="side">
+  <div class="logo"><span>✦</span><div><b>DREAMFRAME AI</b><small>CREATIVE PRODUCTION STUDIO</small></div></div>
+  <div class="nav-caption">CREATE</div>
+  <button class="nav active" data-page="studio">✧ <span>AI Studio</span></button>
+  <button class="nav" data-page="storyboard">▦ <span>Storyboard</span></button>
+  <button class="nav" data-page="characters">◉ <span>Character Memory</span></button>
+  <button class="nav" data-page="voice">♫ <span>Voice & Sound</span></button>
+  <div class="nav-caption">LIBRARY</div>
+  <button class="nav" data-page="projects">▤ <span>My Projects</span></button>
+  <button class="nav" data-page="settings">⚙ <span>Connections</span></button>
+  <div class="side-foot"><i></i> Local workspace <small>Your drafts stay in this browser.</small></div>
+</aside>
+<main>
+<header><div class="mobile-logo">✦ DREAMFRAME AI</div><div class="crumb">Workspace <span>/</span> <b id="page-name">AI Studio</b></div><div class="top-right"><span class="local-pill">● LOCAL MODE</span><div class="avatar">DF</div></div></header>
+<section id="studio" class="page active">
+ <div class="hero"><div><div class="eyebrow">YOUR STORY. YOUR UNIVERSE.</div><h1>Make imagination<br><em>unforgettable.</em></h1><p>Plan scenes, preserve characters and prepare production-ready prompts in one studio.</p><button class="primary" id="new-project">＋ New creative project</button></div><div class="hero-art"><div class="ring">✦</div><span>CREATE<br>WITHOUT LIMITS</span></div></div>
+ <div class="heading"><div><h2>Choose your workflow</h2><p>Start with an idea and shape it into a production plan.</p></div><span class="tag">CREATOR WORKSPACE</span></div>
+ <div class="workflow">
+  <button class="workflow-card chosen" data-mode="video"><i class="ico violet">▶</i><b>Text to Video</b><small>Build a detailed video-generation prompt.</small></button>
+  <button class="workflow-card" data-mode="image"><i class="ico cyan">▧</i><b>Image Creator</b><small>Design a cinematic image concept.</small></button>
+  <button class="workflow-card" data-mode="story"><i class="ico gold">✎</i><b>Story Writer</b><small>Develop a story, episode or trailer.</small></button>
+  <button class="workflow-card" data-mode="shot"><i class="ico pink">▣</i><b>Shot Designer</b><small>Plan camera, movement and lighting.</small></button>
+ </div>
+ <div class="columns">
+  <div class="panel editor"><div class="panel-head"><b id="mode-name">Text to Video</b><span class="muted">PROMPT BUILDER</span></div>
+   <label for="idea">Describe your idea</label><textarea id="idea" rows="6" placeholder="A deserted mansion at 2:13 AM. Rain lashes the windows. A girl in a white nightgown slowly turns toward a whisper coming from the closet..."></textarea>
+   <div class="form-row"><div><label for="look">Visual style</label><select id="look"><option>Cinematic photorealism</option><option>Hollywood horror</option><option>Dreamlike fantasy</option><option>Anime</option><option>Documentary realism</option><option>Vintage film</option></select></div><div><label for="ratio">Aspect ratio</label><select id="ratio"><option>9:16 vertical</option><option>16:9 landscape</option><option>1:1 square</option></select></div></div>
+   <label for="camera">Camera / motion direction</label><input id="camera" placeholder="Slow dolly-in, subtle handheld movement, close-up...">
+   <label for="mood">Mood and lighting</label><input id="mood" placeholder="Cold blue moonlight, deep shadows, tense atmosphere...">
+   <div class="actions"><button class="primary" id="build">✦ Build production prompt</button><button class="secondary" id="reset">Reset</button></div>
+   <p class="hint">Prompt creation works offline. Rendering actual media requires a connected AI model.</p>
+  </div>
+  <div class="panel output"><div class="panel-head"><b>Production prompt</b><span class="tag">OUTPUT</span></div><div id="empty" class="empty"><div>✧</div><b>Your prompt will appear here</b><p>Describe your idea, then build the prompt.</p></div><div id="built" class="hidden"><div class="ready">● PROMPT READY</div><h3 id="output-title">Your production prompt</h3><pre id="output-text"></pre><button class="secondary wide" id="copy">Copy prompt</button><button class="primary wide" id="save">Save project</button><button class="secondary wide" id="send-board">Add as storyboard scene</button></div></div>
+ </div>
+</section>
+<section id="storyboard" class="page">
+ <div class="page-title"><div class="eyebrow">VISUAL STORYTELLING</div><h1>Storyboard</h1><p>Break your idea into scenes and plan a trailer shot by shot.</p></div>
+ <div class="panel"><div class="panel-head"><b>Trailer / scene planner</b><span class="tag">LOCAL EDITOR</span></div><div class="form-row"><div><label>Project title</label><input id="board-title" placeholder="e.g. THE LAST FRAME — Trailer"></div><div><label>Target duration</label><select id="duration"><option value="60">60 seconds</option><option value="30">30 seconds</option><option value="90">90 seconds</option><option value="120">2 minutes</option></select></div></div>
+ <div class="form-row"><div><label>Scene description</label><textarea id="scene-desc" rows="3" placeholder="What happens in this scene?"></textarea></div><div><label>Audio / dialogue</label><textarea id="scene-audio" rows="3" placeholder="Whisper, heartbeat, dialogue, music cue..."></textarea></div></div>
+ <div class="form-row"><div><label>Scene length (seconds)</label><input id="scene-length" type="number" min="1" max="60" value="8"></div><div><label>Camera direction</label><input id="scene-camera" placeholder="Wide shot, slow push-in..."></div></div>
+ <button class="primary" id="add-scene">＋ Add scene</button><div class="timeline-head"><b>Scene timeline</b><span id="total-time">0 / 60 sec</span></div><div id="scene-list" class="scene-list"><div class="empty-card">No scenes yet. Add your first scene above.</div></div>
+ <div class="actions"><button class="secondary" id="export-board">Export storyboard (.json)</button><button class="primary" id="copy-board">Copy trailer outline</button></div></div>
+</section>
+<section id="characters" class="page">
+ <div class="page-title"><div class="eyebrow">IDENTITY CONSISTENCY</div><h1>Character Memory</h1><p>Store character details and reuse them in future prompts.</p></div>
+ <div class="panel character-form"><div class="form-row"><div><label>Character name</label><input id="character-name" placeholder="Emma"></div><div><label>Role</label><input id="character-role" placeholder="Main character"></div></div><label>Appearance, clothing and defining details</label><textarea id="character-details" rows="4" placeholder="Young woman, long dark brown hair, hazel eyes, white nightgown..."></textarea><label>Personality / continuity notes</label><input id="character-notes" placeholder="Quiet, frightened, same facial identity in every shot..."><button class="primary" id="add-character">Save character</button></div>
+ <div id="character-grid" class="card-grid"></div>
+</section>
+<section id="voice" class="page">
+ <div class="page-title"><div class="eyebrow">AUDIO DIRECTION</div><h1>Voice & Sound</h1><p>Prepare dialogue, narration and sound design notes for your production.</p></div>
+ <div class="panel"><label>Voice-over / dialogue script</label><textarea id="voice-script" rows="7" placeholder="(Whispering) I'm the real Emma..."></textarea><div class="form-row"><div><label>Voice character</label><select id="voice-type"><option>Female — soft, suspenseful</option><option>Male — deep cinematic</option><option>Child — innocent, eerie</option><option>Narrator — dramatic trailer</option><option>Neutral documentary</option></select></div><div><label>Delivery</label><select id="voice-style"><option>Whisper</option><option>Calm narration</option><option>Urgent / emotional</option><option>Dark trailer voice</option><option>Conversational</option></select></div></div><label>Sound design notes</label><textarea id="sound-notes" rows="4" placeholder="Low cinematic drone, distant thunder, heartbeat, wooden creak, sudden silence..."></textarea><button class="primary" id="audio-copy">Copy audio production brief</button><p class="hint">This creates an audio brief only. Voice synthesis and music rendering are not connected in this build.</p></div>
+</section>
+<section id="projects" class="page">
+ <div class="page-title"><div class="eyebrow">YOUR CREATIVE LIBRARY</div><h1>My Projects</h1><p>Saved prompt projects on this device.</p></div><div id="project-grid" class="card-grid"></div>
+</section>
+<section id="settings" class="page">
+ <div class="page-title"><div class="eyebrow">MODEL CONNECTIONS</div><h1>Connections</h1><p>Prepare a local or hosted model connection. No secret key is stored in this browser.</p></div>
+ <div class="panel"><div class="connection"><div><b>Local ComfyUI server</b><p>For open-source image / video workflows running on your own computer.</p></div><span class="tag">OPTIONAL</span></div><label>ComfyUI server address</label><input id="comfy-url" placeholder="http://127.0.0.1:8188"><button class="secondary" id="save-url">Save address on this device</button><p id="url-state" class="hint">Not connected. Enter an address when you have a local model server running.</p><div class="notice"><b>Why generation is not active yet</b><p>This app currently includes a functioning creative workspace, prompt builder, storyboard, character library, audio briefs and local project storage. Real image/video/audio generation needs a compatible model server or provider credentials, plus enough compute. This starter does not pretend to generate media when no model is connected.</p></div><div class="notice"><b>Privacy</b><p>Projects and character notes are stored in your browser using local storage. Avoid saving sensitive personal information here.</p></div></div>
+</section>
+<footer>DREAMFRAME AI <span>Creative tools for independent storytellers.</span></footer>
+</main></div>
+<script src="app.js"></script></body></html>
